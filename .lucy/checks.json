@@ -1,0 +1,7 @@
+{
+  "checks": [
+    { "name": "build", "run": ["colcon", "--log-base", ".colcon/log", "build", "--base-paths", ".", "--build-base", ".colcon/build", "--install-base", ".colcon/install", "--packages-select", "thais_urdf", "--cmake-args", "-DBUILD_TESTING=ON"], "platforms": ["linux"] },
+    { "name": "test", "run": ["colcon", "--log-base", ".colcon/log", "test", "--base-paths", ".", "--build-base", ".colcon/build", "--install-base", ".colcon/install", "--packages-select", "thais_urdf", "--event-handlers", "console_direct+", "--return-code-on-test-failure"], "platforms": ["linux"] },
+    { "name": "coverage", "run": ["python3", "-m", "pytest", "test", "--cov=launch", "--cov=test", "--cov-branch", "--cov-report=lcov:.colcon/lcov.info"], "platforms": ["linux"], "lcov": ".colcon/lcov.info" }
+  ]
+}

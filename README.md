@@ -148,7 +148,7 @@ python3 -m pytest src/thais_urdf/test/ \
   --cov-report=html:build/coverage_html/thais_urdf
 ```
 
-CI: `.github/workflows/ci.yml` builds `thais_urdf` + `lucy_ros2_control`, runs `colcon test`, then `pytest-cov`. Cobertura XML + HTML are uploaded to Codecov (flag `thais_urdf`) when `CODECOV_TOKEN` is set.
+CI: `.github/workflows/ci.yml` calls the shared `robot-package-ci` workflow, which builds `thais_urdf` + `lucy_config_generator`, runs `colcon test` on `thais_urdf`, then `pytest-cov`. Cobertura XML + HTML are uploaded to Codecov (flag `thais_urdf`) when `CODECOV_TOKEN` is set.
 
 ## Documentation map
 
