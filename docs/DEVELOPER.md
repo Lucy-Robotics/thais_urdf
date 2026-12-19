@@ -299,7 +299,7 @@ colcon test-result --verbose
 | `test_scale_xacro_origins.py` | `scale_xacro_origins.py` regex covers all the patterns it claims to. |
 | `test_hardware_yaml.py` | `active.yaml` schema, board references, virtual-pin contiguity, etc. |
 
-CI (`.github/workflows/ci.yml`) runs the same tests, then `pytest-cov` for `test/` only, and uploads Cobertura XML + HTML to Codecov (flag `thais_urdf`) when `CODECOV_TOKEN` is set. Triggers: PRs and pushes to `main` / `master` / `dev`.
+CI (`.github/workflows/ci.yml`) runs the same tests through the shared `robot-package-ci` workflow, then `pytest-cov` for `launch/` and `test/`, and uploads Cobertura XML + HTML to Codecov (flag `thais_urdf`) when `CODECOV_TOKEN` is set. Triggers: PRs and pushes to `main` / `master` / `dev`.
 
 ---
 
@@ -324,7 +324,7 @@ CI (`.github/workflows/ci.yml`) runs the same tests, then `pytest-cov` for `test
 
 The root `CONTRIBUTING.md` carries the GPL-3.0 "contributing" wording expected by `ament_copyright`; `LICENSE` is at the root.
 
-- Open issues and merge requests on the host for this repository.
+- Work packages live in OpenProject, pull requests on GitHub: see [CONTRIBUTING.md](../CONTRIBUTING.md).
 - Match ROS 2 / ament style; run `colcon test --packages-select thais_urdf` before submitting.
 - Update this guide or the root `README.md` whenever the layout or workflow changes.
 
